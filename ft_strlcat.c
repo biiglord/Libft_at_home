@@ -6,7 +6,7 @@
 /*   By: filimigu <filimigu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 15:56:44 by filimigu          #+#    #+#             */
-/*   Updated: 2026/11/30 13:57:45 by filimigu         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:22:18 by filimigu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,24 +16,22 @@
 
 size_t	ft_strlcat(char *dest, const char *src, size_t size)
 {
-	size_t	i;
-	size_t	dest_l;
-	size_t	src_l;
+	size_t	i_src;
+	size_t	i_dest;
 
-	src_l = ft_strlen(src);
-	dest_l = 0;
-	while (dest_l < size && dest[dest_l])
-		dest_l++;
-	if (size == dest_l)
-		return (size + src_l);
-	i = 0;
-	while (src[i] && (dest_l + i) < (size - 1))
+	i_dest = 0;
+	while (i_dest < size && dest[i_dest])
+		i_dest++;
+	if (size == i_dest)
+		return (size + ft_strlen(src));
+	i_src = 0;
+	while (src[i_src] && (i_dest + i_src) < (size - 1))
 	{
-		dest[i + dest_l] = src[i];
-		i++;
+		dest[i_dest + i_src] = src[i_src];
+		i_src++;
 	}
-	dest[dest_l + i] = '\0';
-	return (src_l + dest_l);
+	dest[i_dest + i_src] = '\0';
+	return (i_dest + ft_strlen(src));
 }
 
 // Main function for testing purposes only 

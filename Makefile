@@ -6,7 +6,7 @@
 #    By: filimigu <filimigu@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/17 22:28:47 by filimigu          #+#    #+#              #
-#    Updated: 2026/11/20 17:36:33 by filimigu         ###   ########.fr        #
+#    Updated: 2026/11/30 13:28:29 by filimigu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,8 +40,5 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
-
-so:
-	$(CC) -nostartfiles -fPIC $(CFLAGS) $(SRCS) -shared -o libft.so
 
 .PHONY: all clean fclean re so
